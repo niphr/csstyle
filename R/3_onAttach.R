@@ -4,7 +4,7 @@
   version <- tryCatch(
     utils::packageDescription("csstyle", fields = "Version"),
     warning = function(w){
-      1
+      return(1)
     }
   )
 

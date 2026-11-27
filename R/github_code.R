@@ -23,7 +23,7 @@
 #' @export
 as_github_code <- function(url) {
   if (
-    stringr::str_detect(url, "^https://github.com/") |
+    stringr::str_detect(url, "^https://github.com/") ||
       stringr::str_detect(url, "^https://www.github.com/")
   ) {
     url <- stringr::str_replace(
@@ -50,7 +50,7 @@ as_github_code <- function(url) {
   x <- readLines(url)
   attr(x, "pretty_url") <- pretty_url
   attr(x, "class") <- c("github_code", class(x))
-  x
+  return(x)
 }
 
 #' Print a github_code object
@@ -87,13 +87,13 @@ print.github_code <- function(x, ...) {
   if ("lines" %in% names(dots)) {
     lines <- dots[["lines"]]
   } else {
-    lines <- seq_len(length(x))
+    lines <- seq_along(x)
   }
 
   min_lines <- min(lines)
   max_lines <- max(lines)
 
-  if (min_lines == 1 & max_lines == length(x)) {
+  if (min_lines == 1 && max_lines == length(x)) {
     link <- attr(x, "pretty_url")
   } else {
     link <- paste0(attr(x, "pretty_url"), "#L", min_lines, "-L", max_lines)
@@ -117,5 +117,5 @@ print.github_code <- function(x, ...) {
   for (i in lines) {
     cat(formatC(i, width = max_width), " | ", x[i], "\n", sep = "")
   }
-  invisible(x)
+  return(invisible(x))
 }

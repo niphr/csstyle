@@ -33,6 +33,7 @@ set_global <- function(
 ) {
   global$location_code_to_factor_label <- location_code_to_factor_label
   global$location_code_to_factor_label_if_not_unique <- location_code_to_factor_label_if_not_unique
+  return(invisible(location_code_to_factor_label_if_not_unique))
 }
 
 #' Color definitions for Core Surveillance styling

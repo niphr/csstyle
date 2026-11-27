@@ -46,10 +46,13 @@ format_location_code_as_factor <- function(
   levels_x <- reference$location_code[reference$location_code %in% x]
   if (length(new_labels_x[duplicated(new_labels_x)]) != 0) {
     if (is.null(label_if_not_unique)) {
-      stop("Your labels are not unique, also use label_if_not_unique")
+      stop(
+        "Your labels are not unique, also use label_if_not_unique",
+        call. = FALSE
+      )
     }
     duplicate_x <- new_labels_x[duplicated(new_labels_x)]
-    for (i in 1:length(new_labels_x)) {
+    for (i in seq_along(new_labels_x)) {
       if (new_labels_x[i] %in% duplicate_x) {
         new_labels_x[i] <- reference[[label_if_not_unique]][location_order_x[i]]
       }

@@ -3,7 +3,7 @@ format_num_as_nor <- function(
   x,
   digits = 0,
   sig = NULL,
-  break_with_four_digits = F
+  break_with_four_digits = FALSE
 ) {
   retval <- vector("character", length = length(x))
   index_not_na <- !is.na(x)
@@ -27,7 +27,7 @@ format_num_as_nor <- function(
     )
   }
   index <- which(x[index_not_na] >= 1000 & x[index_not_na] < 10000)
-  if (length(index) > 0 & break_with_four_digits == F) {
+  if (length(index) > 0 && break_with_four_digits == FALSE) {
     retval[index_not_na][index] <- stringr::str_remove(
       retval[index_not_na][index],
       " "
@@ -206,7 +206,7 @@ format_num_as_nor_perc_2 <- function(x) {
 #' @rdname format_num_as_nor_invlog2
 #' @export
 format_num_as_nor_invlog2_1 <- function(x) {
-  format_num_as_nor_num_1(2^x)
+  return(format_num_as_nor_num_1(2^x))
 }
 
 
@@ -219,7 +219,7 @@ format_num_as_nor_invlog2_1 <- function(x) {
 #' @rdname format_num_as_nor_invlog2
 #' @export
 format_num_as_nor_invlog2_2 <- function(x) {
-  format_num_as_nor_num_2(2^x)
+  return(format_num_as_nor_num_2(2^x))
 }
 
 
@@ -236,7 +236,7 @@ format_num_as_nor_invlog2_2 <- function(x) {
 #' @rdname format_num_as_nor_invlog10
 #' @export
 format_num_as_nor_invlog10_1 <- function(x) {
-  format_num_as_nor_num_1(10^x)
+  return(format_num_as_nor_num_1(10^x))
 }
 
 
@@ -249,7 +249,7 @@ format_num_as_nor_invlog10_1 <- function(x) {
 #' @rdname format_num_as_nor_invlog10
 #' @export
 format_num_as_nor_invlog10_2 <- function(x) {
-  format_num_as_nor_num_2(10^x)
+  return(format_num_as_nor_num_2(10^x))
 }
 
 
@@ -266,7 +266,7 @@ format_num_as_nor_invlog10_2 <- function(x) {
 #' @rdname format_num_as_nor_invloge
 #' @export
 format_num_as_nor_invloge_1 <- function(x) {
-  format_num_as_nor_num_1(exp(x))
+  return(format_num_as_nor_num_1(exp(x)))
 }
 
 
@@ -279,7 +279,7 @@ format_num_as_nor_invloge_1 <- function(x) {
 #' @rdname format_num_as_nor_invloge
 #' @export
 format_num_as_nor_invloge_2 <- function(x) {
-  format_num_as_nor_num_2(exp(x))
+  return(format_num_as_nor_num_2(exp(x)))
 }
 
 
@@ -429,7 +429,7 @@ format_num_as_journal_perc_2 <- function(x) {
 #' @rdname format_num_as_journal_invlog2
 #' @export
 format_num_as_journal_invlog2_1 <- function(x) {
-  format_num_as_journal_num_1(2^x)
+  return(format_num_as_journal_num_1(2^x))
 }
 
 
@@ -442,7 +442,7 @@ format_num_as_journal_invlog2_1 <- function(x) {
 #' @rdname format_num_as_journal_invlog2
 #' @export
 format_num_as_journal_invlog2_2 <- function(x) {
-  format_num_as_journal_num_2(2^x)
+  return(format_num_as_journal_num_2(2^x))
 }
 
 
@@ -459,7 +459,7 @@ format_num_as_journal_invlog2_2 <- function(x) {
 #' @rdname format_num_as_journal_invlog10
 #' @export
 format_num_as_journal_invlog10_1 <- function(x) {
-  format_num_as_journal_num_1(10^x)
+  return(format_num_as_journal_num_1(10^x))
 }
 
 
@@ -472,7 +472,7 @@ format_num_as_journal_invlog10_1 <- function(x) {
 #' @rdname format_num_as_journal_invlog10
 #' @export
 format_num_as_journal_invlog10_2 <- function(x) {
-  format_num_as_journal_num_2(10^x)
+  return(format_num_as_journal_num_2(10^x))
 }
 
 
@@ -489,7 +489,7 @@ format_num_as_journal_invlog10_2 <- function(x) {
 #' @rdname format_num_as_journal_invloge
 #' @export
 format_num_as_journal_invloge_1 <- function(x) {
-  format_num_as_journal_num_1(exp(x))
+  return(format_num_as_journal_num_1(exp(x)))
 }
 
 
@@ -502,5 +502,5 @@ format_num_as_journal_invloge_1 <- function(x) {
 #' @rdname format_num_as_journal_invloge
 #' @export
 format_num_as_journal_invloge_2 <- function(x) {
-  format_num_as_journal_num_2(exp(x))
+  return(format_num_as_journal_num_2(exp(x)))
 }

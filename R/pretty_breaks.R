@@ -25,9 +25,9 @@ pretty_breaks <- function(
 ) {
   force_all(n, formatting_fn, ...)
   n_default <- n
-  function(x, n = n_default) {
+  return(function(x, n = n_default) {
     breaks <- pretty(x, n, ...)
     names(breaks) <- formatting_fn(breaks)
-    breaks
-  }
+    return(breaks)
+  })
 }

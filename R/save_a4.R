@@ -30,7 +30,7 @@
 #' @seealso \code{\link{theme_cs}} is the Core Surveillance plot theme.
 #'   \code{vignette("csstyle")} does not demonstrate \code{save_a4()}.
 #' @export
-save_a4 <- function(q, filename, landscape = T, scaling_factor = 1) {
+save_a4 <- function(q, filename, landscape = TRUE, scaling_factor = 1) {
   # Use the ragg AGG device for PNGs (much faster than grDevices::png on
   # complex ggplots); let ggsave infer the device for any other extension.
   device <- if (grepl("\\.png$", filename, ignore.case = TRUE)) {
@@ -39,22 +39,22 @@ save_a4 <- function(q, filename, landscape = T, scaling_factor = 1) {
     NULL
   }
   if (landscape) {
-    ggsave(
+    return(ggsave(
       filename,
       plot = q,
       width = 297 * scaling_factor,
       height = 210 * scaling_factor,
       units = "mm",
       device = device
-    )
+    ))
   } else {
-    ggsave(
+    return(ggsave(
       filename,
       plot = q,
       width = 210 * scaling_factor,
       height = 297 * scaling_factor,
       units = "mm",
       device = device
-    )
+    ))
   }
 }

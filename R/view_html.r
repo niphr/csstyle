@@ -31,5 +31,5 @@ view_html <- function(x) {
   )
   cat(htmlPage, file = htmlFile)
   #viewer <- getOption("viewer")
-  rstudioapi::viewer(htmlFile)
+  return(rstudioapi::viewer(htmlFile))
 }

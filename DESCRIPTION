@@ -1,6 +1,6 @@
 Package: csstyle
 Title: Standardizing Outputs in the 'Core Surveillance' Style
-Version: 2026.8.21
+Version: 2026.11.27
 Authors@R:
     c(
       person(

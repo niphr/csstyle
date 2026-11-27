@@ -3,11 +3,12 @@ cs_pal <- function(palette = "primary", direction = 1) {
   if (!palette %in% colors$palette_names) {
     stop(
       "Palette '{palette}' not in: ",
-      paste0(colors$palette_names, collapse = ", ")
+      paste0(colors$palette_names, collapse = ", "),
+      call. = FALSE
     )
   }
 
-  function(n) {
+  return(function(n) {
     pal_names <- stringr::str_subset(
       names(colors$palettes),
       glue::glue("^{palette}_[0-9]+$")
@@ -28,7 +29,7 @@ cs_pal <- function(palette = "primary", direction = 1) {
     names(retval) <- NULL
 
     return(retval)
-  }
+  })
 }
 
 #' ggplot2 color scale using Core Surveillance color palettes
@@ -58,7 +59,7 @@ cs_pal <- function(palette = "primary", direction = 1) {
 scale_color_cs <- function(..., palette = "primary", direction = 1) {
   pal <- cs_pal(palette = palette, direction = direction)
 
-  ggplot2::discrete_scale("colour", palette = pal, ...)
+  return(ggplot2::discrete_scale("colour", palette = pal, ...))
 }
 
 #' ggplot2 fill scale using Core Surveillance color palettes
@@ -88,7 +89,7 @@ scale_color_cs <- function(..., palette = "primary", direction = 1) {
 scale_fill_cs <- function(..., palette = "primary", direction = 1) {
   pal <- cs_pal(palette = palette, direction = direction)
 
-  ggplot2::discrete_scale("fill", palette = pal, ...)
+  return(ggplot2::discrete_scale("fill", palette = pal, ...))
 }
 
 #' Display all available color palettes
@@ -121,7 +122,7 @@ display_all_palettes <- function() {
       colors$palettes[[p]],
       names(colors$palettes[[p]])
     )
-    to_plot[[i]][, x := 1:.N]
+    to_plot[[i]][, x := seq_len(.N)]
   }
   to_plot <- rbindlist(to_plot)
 
@@ -138,5 +139,5 @@ display_all_palettes <- function() {
   q <- q + scale_x_continuous("Level")
   q <- q + scale_y_discrete("Palette")
   q <- q + theme_cs(panel_on_top = FALSE, legend_position = "none")
-  q
+  return(q)
 }

@@ -4,7 +4,7 @@
 \alias{save_a4}
 \title{Save a ggplot2 plot at A4 size}
 \usage{
-save_a4(q, filename, landscape = T, scaling_factor = 1)
+save_a4(q, filename, landscape = TRUE, scaling_factor = 1)
 }
 \arguments{
 \item{q}{ggplot2 plot object to save.}
