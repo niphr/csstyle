@@ -5,7 +5,7 @@ Saves a ggplot2 plot with A4 paper dimensions.
 ## Usage
 
 ``` r
-save_a4(q, filename, landscape = T, scaling_factor = 1)
+save_a4(q, filename, landscape = TRUE, scaling_factor = 1)
 ```
 
 ## Arguments

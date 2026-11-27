@@ -47,9 +47,9 @@ demonstrates `format_date_as_journal()` and
 ``` r
 # Format current date/time using journal conventions (ISO 8601)
 format_date_as_journal()
-#> [1] "2026-08-22"
+#> [1] "2026-11-27"
 format_datetime_as_journal()
-#> [1] "2026-08-22 02:21:31"
+#> [1] "2026-11-27 11:34:37"
 
 # Format specific dates
 format_date_as_journal(as.Date("2023-12-25"))

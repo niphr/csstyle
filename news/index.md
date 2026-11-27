@@ -1,5 +1,21 @@
 # Changelog
 
+## Version 2026.11.27
+
+- The code now passes the `static-checks` lint gate. The 37 findings are
+  fixed in the code, with no allowlist entry and no `# nolint` comment.
+- Each function that the gate flagged now ends in an explicit
+  [`return()`](https://rdrr.io/r/base/function.html). Each return keeps
+  the old value and visibility.
+- Two [`stop()`](https://rdrr.io/r/base/stop.html) calls now use
+  `call. = FALSE`: one in `cs_pal()`, one in
+  [`format_location_code_as_factor()`](https://niphr.github.io/csstyle/reference/format_location_code_as.md).
+  The message text does not change.
+- `1:.N` becomes `seq_len(.N)`. `1:length(x)` and `seq_len(length(x))`
+  become `seq_along(x)`. `T` and `F` become `TRUE` and `FALSE`.
+- `&` and `|` in three `if ()` conditions become `&&` and `||`. No input
+  that the package can pass gets a different result.
+
 ## Version 2026.8.21
 
 - The package drops `magrittr`. Every `%>%` is now the base pipe `|>`,
