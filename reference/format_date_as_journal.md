@@ -49,7 +49,7 @@ demonstrates `format_date_as_journal()` and
 format_date_as_journal()
 #> [1] "2026-12-22"
 format_datetime_as_journal()
-#> [1] "2026-12-22 10:45:17"
+#> [1] "2026-12-22 19:06:06"
 
 # Format specific dates
 format_date_as_journal(as.Date("2023-12-25"))
