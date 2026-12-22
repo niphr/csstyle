@@ -57,7 +57,6 @@ format_location_code_as_factor <- function(
         new_labels_x[i] <- reference[[label_if_not_unique]][location_order_x[i]]
       }
     }
-    # print(new_labels_x)
   }
 
   if (direction == -1) {
