@@ -1,8 +1,5 @@
 # csstyle <a href="https://niphr.github.io/csstyle/"><img src="man/figures/logo.png" align="right" width="120" /></a>
 
-[![CRAN status](https://www.r-pkg.org/badges/version/csstyle)](https://cran.r-project.org/package=csstyle)
-[![CRAN downloads](https://cranlogs.r-pkg.org/badges/csstyle)](https://cran.r-project.org/package=csstyle)
-
 ## Overview
 
 [csstyle](https://niphr.github.io/csstyle/) is a styling system for consistent visual outputs that follow the Core Surveillance guidelines. It provides ggplot2 themes, color palettes, and dual formatting functions to standardize graphs, tables, and reports.
